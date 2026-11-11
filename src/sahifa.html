@@ -1,0 +1,283 @@
+{#- RIZO bosh sahifasi. build.py Jinja2 bilan to'ldiradi: m (mazmun.json), s (sozlama), r (rasmlar), ikon(), rasm() -#}
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIZO — sovgʻa doʻkoni: oʻyinchoq, gul, soat, atir</title>
+<meta name="description" content="RIZO — sovgʻa doʻkoni. Oʻyinchoqlar, yumshoq oʻyinchoqlar, tabiiy gullar, soatlar, atirlar, suvenirlar va Qurʼon kitoblar. Sovgʻani birga tanlaymiz.">
+{% if not s.index %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="{{ s.domen }}/">
+<link rel="icon" href="{{ fayl('belgi.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ fayl('apple-touch-icon.png') }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RIZO — sovgʻani birga tanlaymiz">
+<meta property="og:description" content="Oʻyinchoq, gul, soat, atir, suvenir va Qurʼon kitoblar — bir doʻkonda.">
+<meta property="og:image" content="{{ s.domen }}/{{ fayl('og.png') }}">
+<meta property="og:locale" content="uz_UZ">
+<style>{{ css }}</style>
+<script type="module" src="{{ fayl('asosiy.js') }}"></script>
+<script type="application/ld+json">{{ ld_json }}</script>
+</head>
+<body>
+<a class="otish" href="#asosiy">Asosiy mazmunga oʻtish</a>
+
+<header class="bosh">
+  <div class="qolip bosh-ichi">
+    <a class="bosh-belgi" href="#" aria-label="RIZO — bosh sahifa">{{ logo('belgi') }}</a>
+    <nav class="bosh-nav" aria-label="Boʻlimlar">
+      <a href="#toifalar">Toifalar</a>
+      <a href="#kimga">Kimga sovgʻa</a>
+      <a href="#gullar">Gullar</a>
+      <a href="#quron">Qurʼon</a>
+      <a href="#aloqa">Manzil</a>
+    </nav>
+    <a class="tugma tugma-qizil tugma-kichik" href="#aloqa">{{ ikon('chat-circle-text') }}Buyurtma</a>
+  </div>
+</header>
+
+<main id="asosiy">
+
+{# ===== 1. HERO: logotipdagi «Ri» — qizil yoy paneli, «i» nuqtasi va tanasi = sovgʻa surati ===== #}
+<section class="hero" aria-labelledby="hero-sarlavha">
+  <div class="qolip hero-ichi">
+    <div class="hero-matn">
+      <h1 id="hero-sarlavha">Sovgʻani birga tanlaymiz</h1>
+      <p class="hero-lid">Oʻyinchoq, gul, soat, atir va suvenir — bir doʻkonda.</p>
+      <div class="tugmalar">
+        <a class="tugma tugma-qizil" href="#kimga">{{ ikon('gift') }}Sovgʻa tanlash</a>
+        <a class="tugma tugma-qora" href="{{ havola.telegram }}" data-xabar="Assalomu alaykum. Sovgʻa tanlashda yordam bera olasizmi?">{{ ikon('telegram-logo') }}Telegram</a>
+      </div>
+    </div>
+    <div class="ri" aria-hidden="true">
+      <div class="ri-r">
+        <svg class="ri-yoy" viewBox="0 0 200 400" preserveAspectRatio="xMinYMin meet"><path d="M0 48 H70 A96 96 0 0 1 166 144 V400" pathLength="1"/></svg>
+      </div>
+      <div class="ri-i">
+        <span class="ri-nuqta"></span>
+        <div class="ri-tana">{{ rasm('hero-sovga', 'Qoʻlda qizil lentali oq sovgʻa qutisi', '(max-width: 700px) 42vw, 340px', yuqori=True) }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== 2. TOIFALAR VITRINASI ===== #}
+<section class="bolim" id="toifalar" aria-labelledby="toifalar-s">
+  <div class="qolip">
+    <div class="bolim-bosh">
+      <h2 id="toifalar-s">Javonda nima bor</h2>
+      <p>Yetti boʻlim, bitta doʻkon.</p>
+    </div>
+    <ul class="vitrina" role="list">
+      {% for t in m.toifalar %}
+      <li class="vitrina-t vt-{{ t.id }}">
+        <a href="{{ t.get('havola') or '#kimga' }}" class="vitrina-h">
+          {{ rasm(t.rasm, t.alt, '(max-width: 700px) calc(50vw - 26px), (max-width: 1100px) 33vw, 290px' if loop.index > 1 else '(max-width: 700px) calc(100vw - 40px), 580px') }}
+          <span class="lenta">{{ t.nom }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ===== 3. KIMGA SOVGʻA: tanlov → qizil sovgʻa paketi ===== #}
+<section class="bolim bolim-karta" id="kimga" aria-labelledby="kimga-s">
+  <div class="qolip kimga-ichi">
+    <div class="kimga-tanlov">
+      <div class="bolim-bosh">
+        <h2 id="kimga-s">Kimga sovgʻa?</h2>
+        <p>Ikki savol — paketda uchta gʻoya.</p>
+      </div>
+      <form class="tanlagich" id="tanlagich" aria-describedby="paket-holat">
+        <fieldset>
+          <legend>Kimga</legend>
+          <div class="segment">
+            {% for k in m.kimga %}
+            <label><input type="radio" name="kimga" value="{{ k.id }}"{% if loop.first %} checked{% endif %}><span>{{ k.nom }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Qanday kun</legend>
+          <div class="segment">
+            {% for v in m.voqea %}
+            <label><input type="radio" name="voqea" value="{{ v.id }}"{% if loop.first %} checked{% endif %}><span>{{ ikon(v.ikon) }}{{ v.nom }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <div class="paket-joy">
+      <div class="paket" id="paket">
+        <svg class="paket-dasta" viewBox="0 0 200 80" aria-hidden="true"><path d="M50 80 V60 A50 50 0 0 1 150 60 V80"/></svg>
+        <div class="paket-logo">{{ logo('oq') }}</div>
+        <ul class="paket-sovgalar" id="paket-sovgalar" role="list" data-ids="{{ m.tanlov.bola.tugilgan | join(',') }}">
+          {% for id in m.tanlov.bola.tugilgan %}{% set sv = m.sovgalar[id] %}
+          <li class="paket-s">{{ rasm(sv.rasm, '', '(max-width: 700px) 30vw, 180px') }}<span>{{ sv.nom }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <p class="holat-matn" id="paket-holat" role="status">Bolaga, tugʻilgan kunga: {{ m.tanlov.bola.tugilgan | map('sovga_nom') | join(', ') }}.</p>
+      <a class="tugma tugma-qizil" id="paket-sora" href="{{ havola.telegram }}" data-xabar="">{{ ikon('telegram-logo') }}Shu sovgʻalarni soʻrash</a>
+    </div>
+  </div>
+</section>
+
+{# ===== 4. DOʻKONDAN NAMUNALAR: brendbukdagi narx yorligʻi ===== #}
+<section class="bolim" id="namunalar" aria-labelledby="namuna-s">
+  <div class="qolip">
+    <div class="bolim-bosh bolim-bosh-qator">
+      <div>
+        <h2 id="namuna-s">Javondan namunalar</h2>
+        <p>Narx va borligini Telegramda aniqlang.</p>
+      </div>
+      <div class="javon-tugmalar">
+        <button type="button" class="tugma-ikon" data-javon="-1" aria-label="Oldingi sovgʻalar">{{ ikon('caret-left') }}</button>
+        <button type="button" class="tugma-ikon" data-javon="1" aria-label="Keyingi sovgʻalar">{{ ikon('caret-right') }}</button>
+      </div>
+    </div>
+    <ul class="javon" id="javon" role="list" tabindex="0" aria-label="Sovgʻa namunalari">
+      {% for id in m.namunalar %}{% set sv = m.sovgalar[id] %}
+      <li class="yorliq">
+        <div class="yorliq-rasm">{{ rasm(sv.rasm, sv.nom, '(max-width: 700px) calc(72vw - 22px), (max-width: 1100px) 33vw, 260px') }}</div>
+        <div class="yorliq-bosh">
+          <span class="yorliq-belgi">{{ logo('belgi') }}</span>
+          {% if sv.get('yosh') %}<span class="lenta lenta-kichik joy">{{ s.joy_tutqich.yosh }}</span>{% endif %}
+        </div>
+        <h3>{{ sv.nom }}</h3>
+        <p class="narx"><span class="joy">{{ s.joy_tutqich.narx }}</span> <small>soʻm</small></p>
+        <a class="tugma tugma-chiziq tugma-kichik" href="{{ havola.telegram }}" data-xabar="Assalomu alaykum. «{{ sv.nom }}» bormi? Narxi qancha?">Soʻrash</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ===== 5. GUL BUYURTMA: buket yigʻuvchi ===== #}
+<section class="bolim" id="gullar" aria-labelledby="gul-s">
+  <div class="qolip gul-ichi">
+    <div class="gul-chap">
+      <div class="bolim-bosh">
+        <h2 id="gul-s">Tabiiy gullar</h2>
+        <p>Buketni tanlang — yigʻib, oʻrab beramiz.</p>
+      </div>
+      <form class="tanlagich" id="gul-tanlagich">
+        <fieldset>
+          <legend>Kattaligi</legend>
+          <div class="segment">
+            {% for k in m.gul.kattalik %}
+            <label><input type="radio" name="kattalik" value="{{ k.id }}"{% if k.id == 'orta' %} checked{% endif %}><span>{{ k.nom }} <small>{{ k.soni }} ta</small></span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Rangi</legend>
+          <div class="segment">
+            {% for g in m.gul.rang %}
+            <label><input type="radio" name="rang" value="{{ g.id }}"{% if loop.first %} checked{% endif %}><span><i class="rang-nuqta rn-{{ g.id }}" aria-hidden="true"></i>{{ g.nom }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </form>
+      <a class="tugma tugma-qizil" id="gul-sora" href="{{ havola.telegram }}" data-xabar="Assalomu alaykum. Buket kerak: oʻrta (15 ta), qizil.">{{ ikon('flower-tulip') }}Buketni buyurtma qilish</a>
+    </div>
+    <div class="gul-ong">
+      <figure class="buket" id="buket" data-kattalik="orta" data-rang="qizil" aria-label="Tanlangan buket koʻrinishi" role="img">
+        {{ buket_svg }}
+      </figure>
+      <figure class="gul-surat">{{ rasm('gul-qogoz', 'Qoʻlda qogʻozga oʻralgan tabiiy gullar', '(max-width: 700px) 40vw, 260px') }}</figure>
+    </div>
+  </div>
+</section>
+
+{# ===== 6. QURʼON KITOBLAR: sokin, alohida, harakatsiz ===== #}
+<section class="bolim quron" id="quron" aria-labelledby="quron-s">
+  <div class="qolip quron-ichi">
+    <figure class="quron-surat">{{ rasm('quron-rahla', 'Yogʻoch lavh ustida ochiq turgan Qurʼoni karim', '(max-width: 700px) 100vw, 560px') }}</figure>
+    <div class="quron-matn">
+      <h2 id="quron-s">Qurʼoni karim</h2>
+      <p>Turli oʻlcham va muqovadagi nashrlar. Hadya uchun ham.</p>
+      <a class="tugma tugma-qora" href="{{ havola.telegram }}" data-xabar="Assalomu alaykum. Qurʼoni karimning qaysi nashrlari bor?">{{ ikon('book-open-text') }}Nashrlarni soʻrash</a>
+    </div>
+  </div>
+</section>
+
+{# ===== 7. NEGA RIZO: 3D sovgʻa qutisi ===== #}
+<section class="bolim bolim-karta" id="nega" aria-labelledby="nega-s">
+  <div class="qolip nega-ichi">
+    <figure class="m3d" id="m3d" data-glb="{{ fayl('3d/' ~ m.model3d.fayl ~ '.glb') }}" data-mv="{{ fayl('3d/model-viewer.min.js') }}" data-poster="{{ fayl('3d/' ~ m.model3d.fayl ~ '.webp') }}">
+      <div class="m3d-sahna">
+        <img class="m3d-poster" src="{{ fayl('3d/' ~ m.model3d.fayl ~ '.webp') }}" alt="Qizil lentali oq sovgʻa qutisi, 3D model" width="800" height="800" loading="lazy" decoding="async">
+      </div>
+      <figcaption>3D: <a href="{{ m.model3d.havola }}" rel="noopener" target="_blank">«{{ m.model3d.nom }}»</a>, <a href="{{ m.model3d.muallif_havola }}" rel="noopener" target="_blank">{{ m.model3d.muallif }}</a>, <a href="{{ m.model3d.litsenziya_havola }}" rel="noopener license" target="_blank">{{ m.model3d.litsenziya }}</a> ({{ m.model3d.ozgarish }})</figcaption>
+    </figure>
+    <div class="nega-matn">
+      <div class="bolim-bosh">
+        <h2 id="nega-s">Nega RIZO</h2>
+        <p>Sovgʻa tayyor holda qoʻlingizga beriladi.</p>
+      </div>
+      <ul class="nuqtali" role="list">
+        <li>{{ ikon('storefront') }}<span><b>Yetti xil sovgʻa</b> bir doʻkonda</span></li>
+        <li>{{ ikon('gift') }}<span><b>Chiroyli oʻrab</b> beramiz</span></li>
+        <li>{{ ikon('telegram-logo') }}<span><b>Buyurtma</b> — Telegram yoki qoʻngʻiroq orqali</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# ===== 8. MANZIL: peshtaxta (qora panel, pastda qizil chiziq) ===== #}
+<section class="peshtaxta" id="aloqa" aria-labelledby="aloqa-s">
+  <div class="qolip aloqa-ichi">
+    <div class="aloqa-matn">
+      <h2 id="aloqa-s">Bizni toping</h2>
+      <ul class="aloqa-royxat" role="list">
+        <li>{{ ikon('map-pin') }}<span{% if not s.manzil %} class="joy"{% endif %}>{{ s.manzil or s.joy_tutqich.manzil }}</span></li>
+        <li>{{ ikon('navigation-arrow') }}<span{% if not s.moljal %} class="joy"{% endif %}>{{ s.moljal or s.joy_tutqich.moljal }}</span></li>
+        <li>{{ ikon('clock') }}<span>Ish vaqti: <span{% if not s.ish_vaqti %} class="joy"{% endif %}>{{ s.ish_vaqti or s.joy_tutqich.ish_vaqti }}</span></span></li>
+        <li>{{ ikon('phone') }}<a href="{{ havola.telefon }}"{% if not s.telefon %} class="joy"{% endif %}>{{ s.telefon or s.joy_tutqich.telefon }}</a></li>
+      </ul>
+      <div class="tugmalar">
+        <a class="tugma tugma-qizil" href="{{ havola.telegram }}" data-xabar="Assalomu alaykum.">{{ ikon('telegram-logo') }}Telegram</a>
+        <a class="tugma tugma-oq" href="{{ havola.telefon }}">{{ ikon('phone') }}Qoʻngʻiroq</a>
+        <a class="tugma tugma-oq" href="{{ havola.instagram }}">{{ ikon('instagram-logo') }}Instagram</a>
+      </div>
+    </div>
+    <a class="xarita" href="{{ havola.xarita }}">
+      <svg viewBox="0 0 480 360" aria-hidden="true" class="xarita-chizma">
+        <g class="kocha"><path d="M-10 250 L490 170"/><path d="M120 -10 L190 370"/><path d="M330 -10 L300 370"/><path d="M-10 90 L490 60"/><path d="M-10 330 L490 300"/></g>
+        <g class="kocha-ingichka"><path d="M-10 170 L490 115"/><path d="M60 -10 L90 370"/><path d="M420 -10 L410 370"/><path d="M240 -10 L245 370"/></g>
+      </svg>
+      <span class="xarita-nuqta" aria-hidden="true"></span>
+      <span class="xarita-yozuv">{{ ikon('map-pin') }}{% if s.xarita %}Xaritada ochish{% else %}Xarita — manzil kelgach ulanadi{% endif %}</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="oyoq">
+  <div class="qolip oyoq-ichi">
+    <div class="oyoq-logo">{{ logo('inversiya') }}</div>
+    <details class="manbalar">
+      <summary>Suratlar va 3D mualliflari</summary>
+      <p>Suratlar <a href="https://unsplash.com/license" rel="noopener license" target="_blank">Unsplash</a> litsenziyasi bilan, vaqtincha — doʻkonning oʻz suratlari kelguncha:
+      {% for x in r %}<a href="https://unsplash.com/photos/{{ x.sahifa }}" rel="noopener" target="_blank">{{ x.muallif }}</a>{{ ', ' if not loop.last else '.' }}{% endfor %}</p>
+      <p>3D model «{{ m.model3d.nom }}» — {{ m.model3d.muallif }}, {{ m.model3d.litsenziya }}. Ikonkalar — Phosphor Icons (MIT). Shriftlar — Rubik, Nunito (SIL OFL 1.1).</p>
+    </details>
+    <p class="oyoq-mualliflik">© {{ yil }} RIZO</p>
+  </div>
+</footer>
+
+<nav class="pastki" aria-label="Tezkor aloqa">
+  <a href="{{ havola.telegram }}" class="pastki-asosiy" data-xabar="Assalomu alaykum.">{{ ikon('telegram-logo') }}<span>Telegram</span></a>
+  <a href="{{ havola.telefon }}">{{ ikon('phone') }}<span>Qoʻngʻiroq</span></a>
+  <a href="{{ havola.instagram }}">{{ ikon('instagram-logo') }}<span>Instagram</span></a>
+</nav>
+
+<div class="xabar-oyna" id="xabar-oyna" role="status" aria-live="polite"></div>
+<script type="application/json" id="malumot">{{ js_malumot }}</script>
+</body>
+</html>

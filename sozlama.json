@@ -1,0 +1,22 @@
+{
+  "_izoh": "Do'kon rekvizitlari. null — hali ma'lum emas: saytda joy-tutqich ko'rinadi (masalan «+998 __ ___ __ __»). Egasi bergach shu yerga yozing va `python tools/build.py` qiling.",
+  "domen": "https://rizosavdo.uz",
+  "index": false,
+  "telefon": null,
+  "telegram": null,
+  "instagram": null,
+  "manzil": null,
+  "moljal": null,
+  "ish_vaqti": null,
+  "xarita": null,
+  "joy_tutqich": {
+    "telefon": "+998 __ ___ __ __",
+    "telegram": "@________",
+    "instagram": "@________",
+    "manzil": "Manzil: __________________",
+    "moljal": "Moʻljal: __________________",
+    "ish_vaqti": "__:__ – __:__",
+    "narx": "___ ___",
+    "yosh": "__ yoshdan"
+  }
+}

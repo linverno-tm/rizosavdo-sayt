@@ -1,0 +1,70 @@
+{
+  "_izoh": "Sayt matnlari va sovg'alar. Narx, yosh, artikul — do'kondan kelguncha joy-tutqich (sozlama.json → joy_tutqich). Brendbuk ohangi: «Siz», qisqa gap, mubolag'asiz, ʻ va ʼ belgilari.",
+  "toifalar": [
+    {"id": "yumshoq",  "nom": "Yumshoq oʻyinchoqlar", "rasm": "t-yumshoq",  "alt": "Qizil bantli yumshoq ayiqcha"},
+    {"id": "oyinchoq", "nom": "Oʻyinchoqlar",         "rasm": "t-oyinchoq", "alt": "Oq fonda rang-barang bolalar oʻyinchoqlari"},
+    {"id": "gul",      "nom": "Tabiiy gullar",        "rasm": "t-gul",      "alt": "Pushti atirgullardan qogʻozga oʻralgan buket"},
+    {"id": "soat",     "nom": "Qoʻl soatlar",         "rasm": "t-soat",     "alt": "Qoʻlda ushlangan charm tasmali soat"},
+    {"id": "atir",     "nom": "Atirlar",              "rasm": "t-atir",     "alt": "Oq stol ustida ikki shisha atir"},
+    {"id": "suvenir",  "nom": "Suvenirlar",           "rasm": "t-suvenir",  "alt": "Raqqosa haykalchali musiqali quti"},
+    {"id": "quron",    "nom": "Qurʼon kitoblar",      "rasm": "m-quron",    "alt": "Toʻq koʻk muqovali Qurʼoni karim", "havola": "#quron"}
+  ],
+  "sovgalar": {
+    "ayiqcha":   {"nom": "Yumshoq ayiqcha",       "rasm": "t-yumshoq",     "tur": "oyinchoq", "yosh": true},
+    "ayiq-gul":  {"nom": "Ayiqcha va atirgul",    "rasm": "m-ayiq-gul",    "tur": "oyinchoq", "yosh": true},
+    "yumshoq3":  {"nom": "Yumshoq doʻstlar",      "rasm": "m-yumshoq-uch", "tur": "oyinchoq", "yosh": true},
+    "poyezd":    {"nom": "Yogʻoch poyezd",        "rasm": "m-poyezd",      "tur": "oyinchoq", "yosh": true},
+    "mashina":   {"nom": "Model mashina",         "rasm": "m-mashina",     "tur": "oyinchoq", "yosh": true},
+    "piramida":  {"nom": "Rangli piramida",       "rasm": "m-halqa",       "tur": "oyinchoq", "yosh": true},
+    "buket":     {"nom": "Atirgul buketi",        "rasm": "t-gul",         "tur": "gul"},
+    "gul-vaza":  {"nom": "Guldagi kompozitsiya",  "rasm": "m-gul-vaza",    "tur": "gul"},
+    "soat-nafis":{"nom": "Nafis qoʻl soat",       "rasm": "m-soat",        "tur": "soat"},
+    "soat-klass":{"nom": "Klassik qoʻl soat",     "rasm": "t-soat",        "tur": "soat"},
+    "atir":      {"nom": "Atir",                  "rasm": "m-atir",        "tur": "atir"},
+    "suvenir":   {"nom": "Musiqali quti",         "rasm": "t-suvenir",     "tur": "suvenir"},
+    "quron":     {"nom": "Qurʼoni karim",         "rasm": "m-quron",       "tur": "quron"}
+  },
+  "namunalar": ["ayiqcha", "ayiq-gul", "poyezd", "mashina", "piramida", "gul-vaza", "soat-nafis", "atir"],
+  "kimga": [
+    {"id": "bola",   "nom": "Bolaga"},
+    {"id": "ayol",   "nom": "Ayolga"},
+    {"id": "erkak",  "nom": "Erkakka"},
+    {"id": "otaona", "nom": "Ota-onaga"}
+  ],
+  "voqea": [
+    {"id": "tugilgan",  "nom": "Tugʻilgan kun", "ga": "tugʻilgan kunga", "ikon": "cake"},
+    {"id": "bayram",    "nom": "Bayram",        "ga": "bayramga", "ikon": "confetti"},
+    {"id": "ziyorat",   "nom": "Ziyorat",       "ga": "ziyoratga", "ikon": "house-line"},
+    {"id": "shunchaki", "nom": "Shunchaki",     "ga": "shunchaki, koʻngil uchun", "ikon": "heart"}
+  ],
+  "_tanlov_qoida": "Qurʼon bor toʻplamga oʻyinchoq qoʻshilmaydi (hurmat). Tekshiruv build.py da.",
+  "tanlov": {
+    "bola":   {"tugilgan": ["poyezd", "ayiqcha", "mashina"],   "bayram": ["yumshoq3", "piramida", "mashina"], "ziyorat": ["ayiqcha", "suvenir", "buket"],     "shunchaki": ["piramida", "yumshoq3", "poyezd"]},
+    "ayol":   {"tugilgan": ["buket", "atir", "ayiq-gul"],      "bayram": ["atir", "soat-nafis", "gul-vaza"], "ziyorat": ["gul-vaza", "quron", "atir"],      "shunchaki": ["ayiq-gul", "buket", "suvenir"]},
+    "erkak":  {"tugilgan": ["soat-klass", "atir", "suvenir"],  "bayram": ["soat-klass", "atir", "gul-vaza"], "ziyorat": ["quron", "atir", "soat-klass"],   "shunchaki": ["suvenir", "atir", "soat-klass"]},
+    "otaona": {"tugilgan": ["gul-vaza", "soat-klass", "suvenir"], "bayram": ["buket", "quron", "atir"],     "ziyorat": ["quron", "gul-vaza", "atir"],     "shunchaki": ["buket", "suvenir", "soat-nafis"]}
+  },
+  "gul": {
+    "kattalik": [
+      {"id": "kichik", "nom": "Kichik", "soni": 7},
+      {"id": "orta",   "nom": "Oʻrta",  "soni": 15},
+      {"id": "katta",  "nom": "Katta",  "soni": 25}
+    ],
+    "rang": [
+      {"id": "qizil",  "nom": "Qizil"},
+      {"id": "oq",     "nom": "Oq"},
+      {"id": "pushti", "nom": "Pushti"},
+      {"id": "aralash","nom": "Aralash"}
+    ]
+  },
+  "model3d": {
+    "fayl": "sovga-quti",
+    "nom": "Christmas Gift",
+    "muallif": "QuantumBerry",
+    "muallif_havola": "https://sketchfab.com/QuantumBerry",
+    "havola": "https://sketchfab.com/3d-models/christmas-gift-33d1c1a70aab40b982b34e7ecdb6f378",
+    "litsenziya": "CC BY 4.0",
+    "litsenziya_havola": "https://creativecommons.org/licenses/by/4.0/",
+    "ozgarish": "tekstura JPEG ga siqildi"
+  }
+}

@@ -1,0 +1,107 @@
+{
+ "xatolar": [],
+ "toshish": {
+  "telefon-390": [
+   390,
+   390
+  ],
+  "kompyuter-1536": [
+   1536,
+   1536
+  ],
+  "planshet-768": [
+   768,
+   768
+  ],
+  "telefon-yotiq-844": [
+   844,
+   844
+  ],
+  "telefon-360": [
+   360,
+   360
+  ]
+ },
+ "olchov": {
+  "telefon-390": {
+   "cls": 0,
+   "lcp": {
+    "t": 912,
+    "el": "H1."
+   },
+   "cls_aylantirib": 0
+  },
+  "kompyuter-1536": {
+   "cls": 0,
+   "lcp": {
+    "t": 140,
+    "el": "H1."
+   },
+   "cls_aylantirib": 0
+  },
+  "planshet-768": {
+   "cls": 0,
+   "lcp": {
+    "t": 188,
+    "el": "H1."
+   },
+   "cls_aylantirib": 0
+  },
+  "telefon-yotiq-844": {
+   "cls": 0,
+   "lcp": {
+    "t": 112,
+    "el": "H1."
+   }
+  },
+  "telefon-360": {
+   "cls": 0,
+   "lcp": {
+    "t": 128,
+    "el": "H1."
+   }
+  }
+ },
+ "tanlagich_ayol_ziyorat": [
+  "Guldagi kompozitsiya",
+  "Qurʼoni karim",
+  "Atir"
+ ],
+ "tanlagich_holat": "Ayolga, ziyoratga: Guldagi kompozitsiya, Qurʼoni karim, Atir.",
+ "buket": "Buket: katta, 25 ta gul, aralash",
+ "lighthouse_telefon": {
+  "performance": 98,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 69,
+  "LCP_s": 1.96,
+  "FCP_s": 1.36,
+  "CLS": 0.0,
+  "TBT_ms": 95,
+  "LCP_element": "<h1 id=\"hero-sarlavha\">",
+  "muammolar": [
+   "max-potential-fid",
+   "mainthread-work-breakdown",
+   "uses-responsive-images",
+   "is-crawlable",
+   "forced-reflow-insight",
+   "image-delivery-insight",
+   "network-dependency-tree-insight"
+  ],
+  "layout-shifts": [
+   {
+    "node": "<a class=\"tugma tugma-qora\" href=\"#aloqa\" data-xabar=\"Assalomu alaykum. Sovgʻa tanlashda yordam bera olasizmi?\">",
+    "score": 0.0001455928055183405
+   }
+  ],
+  "uses-responsive-images": [
+   {
+    "node": "<img class=\"r\" src=\"http://127.0.0.1:4411/rasm/m-gul-vaza-560.avif?v=d42e377706\" srcset=\"rasm/m-gul-vaza-360.webp?v=03769bd46c 360w, rasm/m-",
+    "url": "http://127.0.0.1:4411/rasm/m-gul-vaza-560.avif?v=d42e377706",
+    "totalBytes": 20559,
+    "wastedBytes": 12459
+   }
+  ],
+  "label-content-name-mismatch": []
+ }
+}

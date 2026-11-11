@@ -1,0 +1,24 @@
+{
+  "_izoh": "Hamma surat — Unsplash, «Unsplash License» (bepul, tijoratga ruxsat, muallifni ko'rsatish shart emas, lekin biz ko'rsatamiz). Do'konning haqiqiy suratlari kelsa — shu nomlar bilan almashtiring (manba/rasm/<nom>.jpg) va 'muallif' ni 'RIZO' qiling.",
+  "rasmlar": [
+    {"nom": "hero-sovga",    "id": "1575384043001-f37f48835528", "sahifa": "person-holding-white-and-red-gift-box-GIImjW5MzAA", "muallif": "Superkitina", "profil": "superkitina"},
+    {"nom": "t-yumshoq",     "id": "1556012018-50c5c0da73bf",     "sahifa": "selective-focus-photo-of-brown-teddy-bear-with-red-bow-S5pFhDxUXyw", "muallif": "Sandy Millar", "profil": "sandym10"},
+    {"nom": "t-oyinchoq",    "id": "1545558014-8692077e9b5c",     "sahifa": "multicolored-learning-toys-gDiRwIYAMA8", "muallif": "Vanessa Bucceri", "profil": "vbcreative"},
+    {"nom": "t-gul",         "id": "1523693916903-027d144a2b7d", "sahifa": "pink-and-white-rose-bouquet-QLuleNy8LMM", "muallif": "jessie daniella", "profil": "jessiedaniella"},
+    {"nom": "t-soat",        "id": "1524592094714-0f0654e20314", "sahifa": "person-holding-analog-watch-xfNeB1stZ_0", "muallif": "Jaelynn Castillo", "profil": "jaelynnalexis"},
+    {"nom": "t-atir",        "id": "1594125311687-3b1b3eafa9f4", "sahifa": "clear-glass-bottle-on-white-table-iDDGJt3veps", "muallif": "Fulvio Ciccolo", "profil": "scentspiracy"},
+    {"nom": "t-suvenir",     "id": "1564509845860-f5572476cd40", "sahifa": "ballerina-music-box-3gZkpmWWYEI", "muallif": "Call Me Fred", "profil": "callmefred"},
+    {"nom": "quron-rahla",   "id": "1587617425953-9075d28b8c46", "sahifa": "quran-on-wooden-stand-with-dates-Dxi6KbpvUgA", "muallif": "Abdullah Arif", "profil": "abdu3h"},
+    {"nom": "m-quron",       "id": "1542816417-0983c9c9ad53",     "sahifa": "quran-book-7blIFp0kFP4", "muallif": "Ashkan Forouzani", "profil": "ashkfor121"},
+    {"nom": "m-mashina",     "id": "1508896694512-1eade558679c", "sahifa": "red-coupe-die-cast-model-Riz1qAplMQk", "muallif": "Mink Mingle", "profil": "minkmingle"},
+    {"nom": "m-halqa",       "id": "1618842676088-c4d48a6a7c9d", "sahifa": "blue-green-yellow-and-red-plastic-toy-O8eo2BC1SOI", "muallif": "Tomáš Petz", "profil": "pecmen"},
+    {"nom": "m-poyezd",      "id": "1596461404969-9ae70f2830c1", "sahifa": "wooden-train-set-qBrF1yu5Wys", "muallif": "Jerry Wang", "profil": "jerry_318"},
+    {"nom": "m-atir",        "id": "1760920250029-36af9369a0bb", "sahifa": "a-clear-glass-perfume-bottle-with-black-cap-j1vg92xdoX4", "muallif": "Kier in Sight Archives", "profil": "kierinsightarchives"},
+    {"nom": "m-soat",        "id": "1623998021661-dc7555b2213d", "sahifa": "silver-and-gold-round-analog-watch-bBTWoeep1vw", "muallif": "Saif71.com", "profil": "saif71"},
+    {"nom": "m-gul-vaza",    "id": "1533616688419-b7a585564566", "sahifa": "red-flower-arrangement-on-white-table-0IsBu45B3T8", "muallif": "Christie Kim", "profil": "christieckim"},
+    {"nom": "m-ayiq-gul",    "id": "1708523955985-463c307c00b5", "sahifa": "a-gray-teddy-bear-holding-a-red-rose-0hZAhSF9uuY", "muallif": "Natalie Kinnear", "profil": "nataliekinnear"},
+    {"nom": "m-yumshoq-uch", "id": "1584155828260-3791b07e6afb", "sahifa": "blue-and-purple-bear-plush-toy-S9t7a3vN2gc", "muallif": "Trevor Vannoy", "profil": "tvannoy"},
+    {"nom": "gul-qogoz",     "id": "1567696153798-9111f9cd3d0d", "sahifa": "person-holding-bouquet-of-flowers-s3AFTBZ3cnc", "muallif": "Carrie Beth Williams", "profil": "caribou15"},
+    {"nom": "sovga-qizil",   "id": "1671150590216-f138600130ce", "sahifa": "a-white-box-with-a-red-bow-on-a-red-background-NrAv5nwdIrw", "muallif": "Anastasiia Chepinska", "profil": "anastasiiachepinska"}
+  ]
+}
