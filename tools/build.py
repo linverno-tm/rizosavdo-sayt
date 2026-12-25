@@ -188,12 +188,19 @@ def buket_svg():
 
 
 # ---------- aloqa havolalari (yo'q bo'lsa — #aloqa, joy-tutqich ko'rinadi) ----------
+def telefonlar():
+    """Bitta raqam yoki ro'yxat: [(ko'rinishi, tel: havolasi)]. Birinchisi «Qo'ng'iroq» tugmalariga qo'yiladi."""
+    t = S.get('telefon') or []
+    return [(n, 'tel:' + re.sub(r'[^\d+]', '', n)) for n in ([t] if isinstance(t, str) else t)]
+
+
 def havolalar():
-    tel = S.get('telefon')
+    tel = telefonlar()
     return {
         'telegram': f"https://t.me/{S['telegram'].lstrip('@')}" if S.get('telegram') else '#aloqa',
         'instagram': f"https://instagram.com/{S['instagram'].lstrip('@')}" if S.get('instagram') else '#aloqa',
-        'telefon': 'tel:' + re.sub(r'[^\d+]', '', tel) if tel else '#aloqa',
+        'telefon': tel[0][1] if tel else '#aloqa',
+        'telefonlar': tel,
         'xarita': S.get('xarita') or '#aloqa',
     }
 
@@ -266,7 +273,7 @@ ld = {'@context': 'https://schema.org', '@type': 'Store', 'name': 'RIZO', 'url':
       'logo': S['domen'] + '/rizo-logo.svg', 'slogan': 'Roziligingiz sari',
       'description': 'Sovgʻa doʻkoni: oʻyinchoqlar, yumshoq oʻyinchoqlar, tabiiy gullar, qoʻl soatlar, atirlar, suvenirlar, Qurʼon kitoblar.'}
 if S.get('telefon'):
-    ld['telephone'] = S['telefon']
+    ld['telephone'] = [n for n, _ in telefonlar()]
 if S.get('manzil'):
     ld['address'] = S['manzil']
 

@@ -340,6 +340,8 @@ small { font-size: .8em; }
 .aloqa-royxat { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 1.125rem; }
 .aloqa-royxat li { display: flex; align-items: center; gap: 12px; }
 .aloqa-royxat a { color: var(--oq); }
+.aloqa-royxat .raqam { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }
+.aloqa-royxat .raqam:hover { text-decoration: underline; }
 .xarita { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-surat); overflow: hidden; background: #161616; color: var(--oq); text-decoration: none; }
 .xarita-chizma { position: absolute; inset: 0; width: 100%; height: 100%; }
 .xarita-chizma path { fill: none; stroke-linecap: round; }

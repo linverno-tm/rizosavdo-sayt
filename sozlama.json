@@ -2,7 +2,7 @@
   "_izoh": "Do'kon rekvizitlari. null — hali ma'lum emas: saytda joy-tutqich ko'rinadi (masalan «+998 __ ___ __ __»). Egasi bergach shu yerga yozing va `python tools/build.py` qiling.",
   "domen": "https://rizosavdo.uz",
   "index": false,
-  "telefon": null,
+  "telefon": ["+998 94 762 27 22", "+998 93 448 75 76", "+998 50 103 90 90"],
   "telegram": null,
   "instagram": null,
   "manzil": null,
