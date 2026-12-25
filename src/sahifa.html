@@ -238,9 +238,8 @@
         <li>{{ ikon('map-pin') }}<span{% if not s.manzil %} class="joy"{% endif %}>{{ s.manzil or s.joy_tutqich.manzil }}</span></li>
         <li>{{ ikon('navigation-arrow') }}<span{% if not s.moljal %} class="joy"{% endif %}>{{ s.moljal or s.joy_tutqich.moljal }}</span></li>
         <li>{{ ikon('clock') }}<span>Ish vaqti: <span{% if not s.ish_vaqti %} class="joy"{% endif %}>{{ s.ish_vaqti or s.joy_tutqich.ish_vaqti }}</span></span></li>
-        {% for nomer, tel in havola.telefonlar %}<li>{{ ikon('phone') }}<a href="{{ tel }}" class="raqam">{{ nomer }}</a></li>
-        {% else %}<li>{{ ikon('phone') }}<a href="{{ havola.telefon }}" class="joy">{{ s.joy_tutqich.telefon }}</a></li>
-        {% endfor %}      </ul>
+        <li>{{ ikon('phone') }}<a href="{{ havola.telefon }}"{% if not s.telefon %} class="joy"{% endif %}>{{ s.telefon or s.joy_tutqich.telefon }}</a></li>
+      </ul>
       <div class="tugmalar">
         <a class="tugma tugma-qizil" href="{{ havola.telegram }}" data-xabar="Assalomu alaykum.">{{ ikon('telegram-logo') }}Telegram</a>
         <a class="tugma tugma-oq" href="{{ havola.telefon }}">{{ ikon('phone') }}Qoʻngʻiroq</a>
